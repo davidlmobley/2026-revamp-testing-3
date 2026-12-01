@@ -1,0 +1,10 @@
+parameter,value,std_error,units
+bottom,3.82696,1.37896,percent
+top,103.02,2.27672,percent
+log10_IC50,-0.509838,0.0320456,log10(uM)
+hill_slope,0.948993,0.065857,
+IC50,0.309145,,uM
+IC50_95CI_low,0.267518,,uM
+IC50_95CI_high,0.357249,,uM
+R_squared,0.99587,,
+n_points,24,,
