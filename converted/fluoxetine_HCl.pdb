@@ -1,0 +1,64 @@
+COMPND    fluoxetine_HCl
+HETATM    1  C1  UNL     1      -2.447   3.510   1.281  1.00  0.00           C  
+HETATM    2  N1  UNL     1      -3.192   2.261   1.183  1.00  0.00           N  
+HETATM    3  C2  UNL     1      -2.526   1.266   0.336  1.00  0.00           C  
+HETATM    4  C3  UNL     1      -1.325   0.612   1.025  1.00  0.00           C  
+HETATM    5  C4  UNL     1      -0.610  -0.406   0.115  1.00  0.00           C  
+HETATM    6  O1  UNL     1       0.558  -0.909   0.785  1.00  0.00           O  
+HETATM    7  C5  UNL     1       1.761  -0.297   0.581  1.00  0.00           C  
+HETATM    8  C6  UNL     1       2.862  -1.024   1.042  1.00  0.00           C  
+HETATM    9  C7  UNL     1       4.159  -0.521   0.911  1.00  0.00           C  
+HETATM   10  C8  UNL     1       4.376   0.732   0.324  1.00  0.00           C  
+HETATM   11  C9  UNL     1       3.268   1.459  -0.135  1.00  0.00           C  
+HETATM   12  C10 UNL     1       1.969   0.951  -0.002  1.00  0.00           C  
+HETATM   13  C11 UNL     1       5.774   1.274   0.158  1.00  0.00           C  
+HETATM   14  F1  UNL     1       5.829   2.634   0.226  1.00  0.00           F  
+HETATM   15  F2  UNL     1       6.643   0.821   1.103  1.00  0.00           F  
+HETATM   16  F3  UNL     1       6.319   0.939  -1.044  1.00  0.00           F  
+HETATM   17  C12 UNL     1      -1.481  -1.614  -0.203  1.00  0.00           C  
+HETATM   18  C13 UNL     1      -1.889  -1.863  -1.523  1.00  0.00           C  
+HETATM   19  C14 UNL     1      -2.698  -2.961  -1.823  1.00  0.00           C  
+HETATM   20  C15 UNL     1      -3.107  -3.824  -0.809  1.00  0.00           C  
+HETATM   21  C16 UNL     1      -2.706  -3.594   0.505  1.00  0.00           C  
+HETATM   22  C17 UNL     1      -1.897  -2.497   0.806  1.00  0.00           C  
+HETATM   23 CL1  UNL     1      13.009   0.000   0.000  1.00  0.00          CL  
+HETATM   24  H1  UNL     1      -3.026   4.229   1.870  1.00  0.00           H  
+HETATM   25  H2  UNL     1      -2.272   3.952   0.294  1.00  0.00           H  
+HETATM   26  H3  UNL     1      -1.489   3.376   1.790  1.00  0.00           H  
+HETATM   27  H4  UNL     1      -4.111   2.463   0.788  1.00  0.00           H  
+HETATM   28  H5  UNL     1      -2.233   1.712  -0.622  1.00  0.00           H  
+HETATM   29  H6  UNL     1      -3.269   0.494   0.107  1.00  0.00           H  
+HETATM   30  H7  UNL     1      -0.602   1.377   1.329  1.00  0.00           H  
+HETATM   31  H8  UNL     1      -1.643   0.134   1.960  1.00  0.00           H  
+HETATM   32  H9  UNL     1      -0.335   0.063  -0.837  1.00  0.00           H  
+HETATM   33  H10 UNL     1       2.707  -1.997   1.504  1.00  0.00           H  
+HETATM   34  H11 UNL     1       4.998  -1.114   1.272  1.00  0.00           H  
+HETATM   35  H12 UNL     1       3.411   2.436  -0.597  1.00  0.00           H  
+HETATM   36  H13 UNL     1       1.148   1.566  -0.354  1.00  0.00           H  
+HETATM   37  H14 UNL     1      -1.577  -1.206  -2.332  1.00  0.00           H  
+HETATM   38  H15 UNL     1      -3.006  -3.145  -2.849  1.00  0.00           H  
+HETATM   39  H16 UNL     1      -3.735  -4.680  -1.043  1.00  0.00           H  
+HETATM   40  H17 UNL     1      -3.019  -4.270   1.296  1.00  0.00           H  
+HETATM   41  H18 UNL     1      -1.584  -2.337   1.836  1.00  0.00           H  
+HETATM   42  H19 UNL     1      11.643   0.000   0.000  1.00  0.00           H  
+CONECT    1    2   24   25   26
+CONECT    2    3   27
+CONECT    3    4   28   29
+CONECT    4    5   30   31
+CONECT    5    6   17   32
+CONECT    6    7
+CONECT    7    8   12   12
+CONECT    8    9    9   33
+CONECT    9   10   34
+CONECT   10   11   11   13
+CONECT   11   12   35
+CONECT   12   36
+CONECT   13   14   15   16
+CONECT   17   18   18   22
+CONECT   18   19   37
+CONECT   19   20   20   38
+CONECT   20   21   39
+CONECT   21   22   22   40
+CONECT   22   41
+CONECT   23   42
+END
