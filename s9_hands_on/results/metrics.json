@@ -1,0 +1,20 @@
+{
+ "n": 400,
+ "n_actives": 93,
+ "n_decoys": 307,
+ "auc_docking_more_negative_better": 0.47821442331266856,
+ "auc_docking_more_positive_better": 0.5217855766873314,
+ "auc_ecfp4": 0.8879198627018318,
+ "auc_heavy_atom_null": 0.5556898182200273,
+ "hanley_mcneil_se_docking": 0.03390569514306995,
+ "ef10_docking": 1.1827956989247312,
+ "ef10_ecfp4": 4.301075268817204,
+ "ef10_null": 1.6129032258064515,
+ "ef10_counts": {
+  "docking": 11,
+  "ecfp4": 40,
+  "null": 15,
+  "n_top": 40
+ },
+ "missing_scores": []
+}
