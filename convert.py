@@ -3,6 +3,7 @@ from pathlib import Path
 import rdkit
 from rdkit import Chem
 from rdkit.Chem import AllChem, Descriptors
+from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers
 from rdkit.Chem.rdMolDescriptors import CalcMolFormula
 
 DRUGS = {
@@ -49,25 +50,42 @@ def report(label, m):
           f"heavy={m.GetNumHeavyAtoms()} explicit={explicit} total={total} "
           f"frags={len(Chem.GetMolFrags(m))} stereo={st}\n      {Chem.MolToSmiles(n)}")
 
-print("RDKit", rdkit.__version__)
-OUT.mkdir(exist_ok=True)
-for name, smi in DRUGS.items():
+def convert(name, m):
+    """Write SMILES, SDF and PDB for a fully specified molecule; re-read each."""
     print(name)
-    m = Chem.MolFromSmiles(smi)
-    report("input", m)
-    (OUT / f"{name}.smi").write_text(f"{Chem.MolToSmiles(m)} {name}\n")
+    smi, sdf, pdb = (OUT / f"{name}.{e}" for e in ("smi", "sdf", "pdb"))
+    smi.write_text(f"{Chem.MolToSmiles(m)} {name}\n")
     h = Chem.AddHs(m)
     h.SetProp("_Name", name)
     embed(h)
-    with Chem.SDWriter(str(OUT / f"{name}.sdf")) as w:
+    with Chem.SDWriter(str(sdf)) as w:
         w.write(h)
-    Chem.MolToPDBFile(h, str(OUT / f"{name}.pdb"))
+    Chem.MolToPDBFile(h, str(pdb))
 
-    report("SMILES", Chem.MolFromSmiles((OUT / f"{name}.smi").read_text().split()[0]))
-    report("SDF", next(iter(Chem.SDMolSupplier(str(OUT / f"{name}.sdf"), removeHs=False))))
-    pdb = str(OUT / f"{name}.pdb")
-    report("PDB", Chem.MolFromPDBFile(pdb, removeHs=False))
+    back = {
+        "SMILES": Chem.MolFromSmiles(smi.read_text().split()[0]),
+        "SDF": Chem.MolFromMolFile(str(sdf), removeHs=False),
+        "PDB": Chem.MolFromPDBFile(str(pdb), removeHs=False),
+    }
+    for label, b in back.items():
+        report(label, b)
+        assert Chem.MolToSmiles(Chem.RemoveHs(b)) == Chem.MolToSmiles(m), (name, label)
     # coordinates only: no CONECT records, as in many real PDB files
-    block = "\n".join(l for l in Path(pdb).read_text().splitlines() if not l.startswith("CONECT"))
+    block = "\n".join(l for l in pdb.read_text().splitlines() if not l.startswith("CONECT"))
     p = Chem.MolFromPDBBlock(block, removeHs=False)
     report("PDB, no CONECT", p) if p else print("  PDB, no CONECT: failed to parse")
+
+print("RDKit", rdkit.__version__)
+OUT.mkdir(exist_ok=True)
+for name, smi in DRUGS.items():
+    m = Chem.MolFromSmiles(smi)
+    isomers = list(EnumerateStereoisomers(m))  # unspecified centres only
+    if len(isomers) == 1:
+        convert(name, m)
+        continue
+    # Input as given: SMILES only, since a 3D file would imply one enantiomer
+    (OUT / f"{name}.smi").write_text(f"{Chem.MolToSmiles(m)} {name}\n")
+    for iso in isomers:
+        iso = Chem.MolFromSmiles(Chem.MolToSmiles(iso))
+        codes = "".join(c for _, c in Chem.FindMolChiralCenters(iso, useLegacyImplementation=False))
+        convert(f"{name}_{codes}", iso)
